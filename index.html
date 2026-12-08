@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Engefel · Crescimento no Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&display=swap">
+<style>/* Paleta LUZIAC: grafite + magenta, com o magenta usado de forma pontual (~30% do que era).
+   Magenta em escala (do vinho ao rosa claro) e cinzas grafite neutros.
+   Formas retas e quadradinhas, como o símbolo e o ponto quadrado do logo.
+   Escuro por escolha de marca nos dois modos do sistema. */
+:root{
+  color-scheme: dark;
+  --bg:#0D0D0E; --card:#171718; --card-2:#1F1F21; --card-3:#2A2A2C;
+  --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.13);
+  --ink:#F5F5F7; --ink-soft:#C2C2CA; --muted:#85858F;
+  --pink:#FB2576; --pink-300:#FF8DB9; --pink-700:#B3165A; --wine:#5E0A2E; --pink-soft:rgba(251,37,118,.13);
+  --good:#3DDC97; --warn:#F2A65A;
+  --mono:"Epilogue", -apple-system, "Segoe UI", sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark; } }
+:root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+html{ scroll-padding-top:env(safe-area-inset-top,0px); }
+*,*::before,*::after{ box-sizing:inherit; }
+html,body{ margin:0; }
+body{ background:var(--bg); color:var(--ink); font-family:"Epilogue", -apple-system, "Segoe UI", sans-serif; font-size:14px; line-height:1.5;
+  padding-inline:24px; padding-block:18px 56px; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden; }
+h1,h2,h3{ margin:0; text-wrap:balance; }
+button,input,select{ font:inherit; color:inherit; }
+:focus-visible{ outline:2px solid var(--pink); outline-offset:2px; }
+[hidden]{ display:none !important; }
+.mono{ font-family:var(--mono); }
+.wrap{ max-width:1080px; margin:0 auto; display:flex; flex-direction:column; gap:18px; position:relative; z-index:1; }
+
+/* céu do topo: manchas desfocadas + grade de pontos, só nos primeiros ~760px */
+.sky{ --mx:70%; --my:180px; position:absolute; left:0; right:0; top:0; height:820px; overflow:hidden; pointer-events:none; z-index:0;
+  -webkit-mask-image:linear-gradient(#000 60%, transparent); mask-image:linear-gradient(#000 60%, transparent); }
+.blob{ position:absolute; border-radius:50%; filter:blur(100px); }
+.b1{ width:620px; height:480px; right:-180px; top:-220px; background:rgba(251,37,118,.13); }
+.b2{ width:520px; height:420px; left:-220px; top:-140px; background:rgba(255,255,255,.04); }
+.b3{ display:none; }
+.dots{ position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size:44px 44px; }
+.spot{ position:absolute; inset:0; background:radial-gradient(420px 320px at var(--mx) var(--my), rgba(251,37,118,.14), rgba(251,37,118,.042) 45%, transparent 72%); }
+
+/* barra de navegação */
+.nav{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.lopes{ display:inline-flex; align-items:center; }
+.lopes img{ height:34px; width:auto; display:block; }
+.lopes .logo-light{ display:none; } [data-mode="light"] .lopes .logo-light{ display:block; } [data-mode="light"] .lopes .logo-dark{ display:none; }
+.tabs{ display:flex; gap:4px; background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:10px; padding:4px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+.tab-btn{ border:0; background:none; color:var(--ink-soft); font-weight:500; font-size:13.5px; padding:7px 16px; border-radius:7px; cursor:pointer; }
+.tab-btn:hover{ color:#fff; background:rgba(255,255,255,.06); }
+.tab-btn.active{ background:#fff; color:#111; font-weight:600; }
+.by{ display:inline-flex; align-items:center; gap:8px; font-size:11px; color:var(--muted); letter-spacing:.06em; }
+.luziac{ height:22px; width:auto; display:block; }
+.tab-panel{ display:none; flex-direction:column; gap:18px; }
+.tab-panel.active{ display:flex; }
+
+/* topo (hero) */
+.hero{ padding:34px 0 8px; display:flex; flex-direction:column; gap:18px; }
+.hero-sm{ padding-bottom:4px; }
+.hero-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; }
+.tag{ display:inline-flex; align-items:center; gap:10px; font-size:11.5px; color:var(--ink-soft); letter-spacing:.04em; background:rgba(255,255,255,.04); border:1px solid var(--line-2); border-radius:6px; padding:4px 12px 4px 4px; width:fit-content; }
+.tag .v{ background:rgba(255,255,255,.1); color:#fff; border-radius:3px; padding:2px 8px; font-weight:600; font-size:10.5px; letter-spacing:.08em; }
+.tag .live{ width:6px; height:6px; border-radius:1px; background:var(--good); animation:blink 2.4s steps(1) infinite; }
+@keyframes blink{ 50%{ opacity:.25; } }
+.readout{ margin:0; display:grid; grid-template-columns:auto auto; column-gap:18px; row-gap:3px; font-size:11px; letter-spacing:.06em; }
+.readout div{ display:contents; }
+.readout dt{ color:var(--muted); } .readout dd{ margin:0; color:var(--ink-soft); text-transform:lowercase; }
+.readout dd.ok{ color:var(--ink); }
+.hero-title{ font-size:clamp(40px, 6.4vw, 74px); line-height:1.02; font-weight:700; letter-spacing:-.035em; }
+.hero-title.sm{ font-size:clamp(32px, 4.6vw, 52px); }
+.hero-title .soft{ color:rgba(255,255,255,.42); font-weight:600; }
+.grad{ color:var(--pink); }
+.hero-sub{ margin:-6px 0 0; font-size:14px; color:var(--ink-soft); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+
+/* filtros */
+.filter-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.pill-select{ font-size:13px; font-weight:500; padding:9px 36px 9px 16px; border-radius:8px; border:1px solid var(--line-2); background-color:rgba(255,255,255,.05); color:#fff; cursor:pointer;
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C2C2CA' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 15px center; }
+.pill-select option{ background:#18181B; color:#fff; font-style:normal; font-weight:500; }
+.pill-select optgroup{ background:#0D0D0E; color:#85858F; font-style:normal; font-weight:600; font-size:11px; letter-spacing:.08em; }
+.seg{ display:flex; gap:6px; flex-wrap:wrap; }
+.seg-btn{ border:1px solid var(--line-2); background:rgba(255,255,255,.04); color:var(--ink-soft); font-weight:500; font-size:12.5px; padding:8px 15px; border-radius:8px; cursor:pointer; white-space:nowrap; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+.seg-btn:hover{ color:#fff; border-color:rgba(255,255,255,.25); }
+.seg-btn.active{ background:#fff; border-color:#fff; color:#111; font-weight:600; }
+.clear-btn{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line-2); background:none; color:var(--ink); font-size:12.5px; font-weight:500; padding:8px 13px; border-radius:8px; cursor:pointer; }
+.clear-btn svg{ width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.clear-btn:hover{ border-color:var(--pink); color:#fff; }
+.cmp-toggle{ display:inline-flex; align-items:center; gap:9px; font-size:12.5px; color:var(--ink-soft); cursor:pointer; white-space:nowrap; user-select:none; margin-left:auto; }
+.cmp-toggle input{ appearance:none; -webkit-appearance:none; width:34px; height:20px; border-radius:999px; background:rgba(255,255,255,.16); position:relative; cursor:pointer; transition:background .2s; margin:0; flex:none; }
+.cmp-toggle input::after{ content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .2s; }
+.cmp-toggle input:checked{ background:var(--pink); }
+.cmp-toggle input:checked::after{ transform:translateX(14px); }
+.hero-sm .cmp-toggle{ margin-left:0; }
+.custom-period{ display:inline-flex; align-items:center; gap:8px; }
+.custom-period .to{ font-size:11px; color:var(--muted); letter-spacing:.06em; }
+.datebox{ font-size:12.5px; font-weight:600; padding:7px 11px; border-radius:8px; border:1px solid #fff; background:#fff; color:#111; color-scheme:light; accent-color:var(--pink); cursor:pointer; }
+.datebox:hover{ border-color:var(--pink); }
+.datebox:focus{ outline:none; border-color:var(--pink); box-shadow:0 0 0 3px rgba(251,37,118,.35); }
+.datebox::-webkit-calendar-picker-indicator{ opacity:.8; cursor:pointer; }
+.partial-note{ margin:-6px 0 0; font-size:12px; color:var(--muted); }
+
+/* vidro fosco (só sobre o topo) */
+.glass{ background:rgba(23,23,24,.45); border:1px solid rgba(255,255,255,.10); -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%); }
+
+/* números */
+.kpis{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.kpis-3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.kpi{ border-radius:12px; position:relative; padding:16px 18px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.kpi .label{ font-size:10.5px; color:var(--muted); letter-spacing:.12em; display:flex; align-items:center; gap:2px; white-space:nowrap; }
+.kpi .value{ font-size:24px; font-weight:500; line-height:1.15; letter-spacing:-.02em; overflow-wrap:anywhere; }
+.delta{ display:inline-flex; align-items:center; gap:7px; font-size:12px; flex-wrap:wrap; }
+.chg{ font-family:var(--mono); font-weight:600; font-size:11.5px; }
+.chg.up-good,.chg.down-good{ color:var(--good); }
+.chg.up-bad,.chg.down-bad{ color:var(--warn); }
+.chg.neutral{ color:var(--ink-soft); }
+.prev{ color:var(--muted); }
+.track{ height:6px; background:rgba(255,255,255,.08); border-radius:1px; overflow:hidden; margin-top:2px; }
+.fill{ height:100%; border-radius:1px; background:var(--ink-soft); }
+.saldo-foot{ display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); letter-spacing:.06em; }
+
+/* banner rotativo de novidades */
+.news{ position:relative; border-radius:var(--r); overflow:hidden; background:var(--card); border:1px solid var(--line); touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; }
+.news::before{ content:""; position:absolute; left:0; top:24px; bottom:24px; width:3px; background:var(--pink); }
+.news.dragging{ cursor:grabbing; }
+.news.off{ display:none; }
+.news-track{ display:flex; transition:transform .55s cubic-bezier(.4,.1,.2,1); position:relative; }
+.news-slide{ flex:0 0 100%; display:flex; align-items:center; gap:24px; padding:24px 28px 36px; min-height:136px; }
+.news-fig{ flex:none; min-width:130px; }
+.news-fig .big{ font-family:var(--mono); font-size:36px; font-weight:600; line-height:1; letter-spacing:-.03em; }
+.news-fig .big{ color:var(--good); }
+.news-fig .unit{ font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--muted); margin-top:6px; text-transform:uppercase; }
+.news-kicker{ font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--ink-soft); display:flex; align-items:center; gap:8px; text-transform:uppercase; }
+.news-kicker .dot{ width:6px; height:6px; border-radius:1px; background:var(--pink); }
+.news-title{ font-size:20px; font-weight:600; line-height:1.25; margin:6px 0 4px; letter-spacing:-.01em; }
+.news-sub{ font-size:13px; color:var(--ink-soft); }
+.news-dots{ position:absolute; left:28px; bottom:14px; display:flex; gap:6px; }
+.news-dots button{ width:6px; height:6px; padding:0; border:none; border-radius:1px; background:rgba(255,255,255,.25); cursor:pointer; transition:width .3s, background .3s; }
+.news-dots button.on{ width:20px; background:#fff; }
+
+/* cartões chapados */
+.card{ background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:20px 22px; min-width:0; }
+.card-h{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.card-h h2{ font-size:15.5px; font-weight:600; letter-spacing:-.01em; }
+.card-sub{ font-size:12.5px; color:var(--muted); display:block; }
+.ico{ flex:none; width:36px; height:36px; border-radius:8px; background:var(--card-3); display:grid; place-items:center; }
+.ico svg{ width:18px; height:18px; fill:none; stroke:var(--ink-soft); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.two{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:18px; }
+
+/* gráfico */
+.chart{ display:block; width:100%; height:auto; overflow:visible; }
+.chart .grid{ stroke:rgba(255,255,255,.06); }
+.chart .ax{ fill:var(--muted); font-size:11px; font-family:var(--mono); }
+.chart .line{ fill:none; stroke:var(--pink); stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }
+.chart .band{ fill:rgba(255,255,255,.03); }
+.chart .dot{ fill:var(--card); stroke:#5A5A5E; stroke-width:1.5; }
+.chart .dot.on{ stroke:var(--pink); stroke-width:2; }
+.chart .cross{ stroke:rgba(255,255,255,.25); stroke-dasharray:3 3; }
+.chart .hit{ fill:transparent; cursor:crosshair; }
+.tip{ position:fixed; pointer-events:none; z-index:50; background:#232325; border:1px solid var(--line-2); color:#fff; font-size:12px; padding:8px 11px; border-radius:10px;
+  opacity:0; transform:translate(-50%,-100%); transition:opacity .1s; white-space:nowrap; }
+.tip.show{ opacity:1; } .tip b{ font-weight:600; }
+
+/* ranking */
+.rank{ list-style:none; margin:0; padding:0; }
+.rank li + li{ border-top:1px solid var(--line); }
+.rank button{ width:100%; border:0; background:none; text-align:left; cursor:pointer; display:grid; grid-template-columns:28px minmax(0,1fr) 88px 92px 92px 14px; align-items:center; gap:14px; padding:12px 8px; border-radius:8px; }
+.rank button:hover{ background:var(--card-2); }
+.r-pos{ font-family:var(--mono); font-size:11.5px; color:var(--muted); text-align:center; }
+.r-main{ display:flex; flex-direction:column; gap:7px; min-width:0; }
+.r-name{ font-weight:500; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.r-bar{ height:4px; background:var(--card-3); border-radius:1px; overflow:hidden; }
+.r-bar span{ display:block; height:100%; background:#6A6A6E; }
+.rank li:first-child .r-bar span{ background:var(--pink); }
+.r-leads{ font-size:11.5px; color:var(--muted); text-align:right; } .r-leads b{ font-family:var(--mono); font-size:15px; color:var(--ink); font-weight:500; }
+.r-cpl{ font-family:var(--mono); font-size:13px; text-align:right; display:flex; flex-direction:column; } .r-cpl small{ font-family:"Epilogue",sans-serif; font-size:11px; color:var(--muted); }
+.r-go{ color:var(--muted); font-size:18px; }
+.more{ margin-top:10px; border:1px solid var(--line-2); background:none; color:var(--ink); font-weight:500; font-size:13px; padding:9px 18px; border-radius:8px; cursor:pointer; }
+.more:hover{ border-color:rgba(255,255,255,.3); }
+.more:hover{ border-color:rgba(255,255,255,.3); }
+
+/* quem virou lead */
+.donuts{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.dpanel{ display:flex; flex-direction:column; align-items:center; gap:12px; }
+.dpanel h3{ font-size:10.5px; letter-spacing:.12em; color:var(--muted); font-weight:500; }
+.donut{ width:120px; height:120px; }
+.d-big{ fill:var(--ink); font:500 17px var(--mono); } .d-small{ fill:var(--muted); font:500 9px "Epilogue",sans-serif; }
+.dleg{ width:100%; display:flex; flex-direction:column; gap:5px; }
+.dleg .item{ display:flex; align-items:center; gap:8px; font-size:12px; color:var(--ink-soft); }
+.dleg .sw{ width:8px; height:8px; border-radius:1px; flex:none; }
+.dleg .pct{ margin-left:auto; font-family:var(--mono); color:var(--ink); }
+
+/* funis (mídia e comercial): blocos empilhados com a conversão entre eles */
+.vf{ display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.vf-step{ width:100%; border-radius:10px; padding:11px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:var(--wine); color:#fff; transition:width .35s ease; }
+.vf-step + .vf-gap{ }
+.vf-step .l{ font-weight:600; font-size:13.5px; line-height:1.2; min-width:0; }
+.vf-step .l small{ display:block; font-weight:400; font-size:11px; opacity:.78; margin-top:2px; }
+.vf-step .v{ font-family:var(--mono); font-size:18px; font-weight:500; white-space:nowrap; }
+.vf-step.zero{ background:var(--card-3) !important; color:var(--muted); }
+.vf-step.won{ background:#16774C; }
+.vf-gap{ display:flex; justify-content:center; margin:-8px 0; position:relative; z-index:2; height:24px; align-items:center; }
+.vf-gap span{ background:var(--card); border:1px solid var(--line-2); color:var(--ink); font-family:var(--mono); font-size:11px; padding:2px 10px; border-radius:999px; white-space:nowrap; }
+.vf-gap span.none{ color:var(--muted); }
+.vf.taper .vf-step{ width:calc(100% - var(--i) * 6%); }
+.sec{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:14px; align-items:stretch; }
+.sec-tiles{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.tile{ background:var(--card-2); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; justify-content:center; gap:6px; min-width:0; }
+.tile .l{ font-size:10.5px; letter-spacing:.12em; color:var(--muted); }
+.tile .v{ font-size:22px; font-weight:500; letter-spacing:-.02em; }
+.crm-grid{ display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:22px; align-items:center; }
+.crm-side{ background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+.crm-side-h{ font-size:10.5px; letter-spacing:.12em; color:var(--muted); margin-bottom:8px; display:block; }
+.donuts.four{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+.p-sep{ font-size:10.5px; letter-spacing:.12em; color:var(--muted); padding:14px 12px 6px; border-top:1px solid var(--line); margin-top:4px; }
+.pitem .pi-name .on{ display:inline-block; width:6px; height:6px; border-radius:1px; background:var(--good); margin-right:7px; vertical-align:2px; }
+.pitem.ended{ opacity:.62; } .pitem.ended:hover, .pitem.ended.sel{ opacity:1; }
+.pitem.ended .r-tag{ margin-left:6px; }
+@media (max-width:900px){ .sec, .crm-grid{ grid-template-columns:1fr; } .donuts.four{ grid-template-columns:1fr 1fr; } }
+@media (max-width:640px){
+  .sec-tiles{ grid-template-columns:1fr 1fr 1fr; gap:8px; } .tile{ padding:12px; } .tile .v{ font-size:17px; }
+  .vf.taper .vf-step{ width:calc(100% - var(--i) * 3%); }
+  .vf-step{ padding:10px 13px; } .vf-step .v{ font-size:16px; }
+}
+
+/* engajamento */
+.eng{ display:flex; flex-direction:column; }
+.eng-big{ display:flex; flex-direction:column; padding:2px 0 14px; border-bottom:1px solid var(--line); }
+.eng-big .v{ font-size:36px; font-weight:500; line-height:1.1; letter-spacing:-.03em; }
+.eng-big .l{ font-size:12.5px; color:var(--muted); }
+.eng-list{ margin:6px 0 0; }
+.eng-list div{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); font-size:13px; }
+.eng-list div:last-child{ border-bottom:0; }
+.eng-list dt{ color:var(--ink-soft); } .eng-list dd{ margin:0; }
+
+/* empreendimentos */
+.search{ display:flex; align-items:center; gap:10px; border-radius:10px; padding:13px 18px; max-width:620px; }
+.search svg{ width:18px; height:18px; fill:none; stroke:var(--muted); stroke-width:1.8; stroke-linecap:round; flex:none; }
+.search input{ flex:1; border:0; background:none; outline:none; font-size:14px; color:#fff; min-width:0; }
+.search input::placeholder{ color:var(--muted); }
+.search:focus-within{ border-color:rgba(255,255,255,.3); }
+.prod-layout{ display:grid; grid-template-columns:300px minmax(0,1fr); gap:18px; align-items:start; }
+.p-list{ position:sticky; top:14px; max-height:calc(100vh - 28px); overflow-y:auto; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:6px; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.15) transparent; }
+.pitem{ width:100%; border:0; background:none; text-align:left; cursor:pointer; padding:11px 12px; border-radius:8px; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:10px; row-gap:2px; align-items:center; }
+.pitem:hover{ background:var(--card-2); }
+.pitem.sel{ background:var(--card-3); box-shadow:inset 3px 0 0 var(--pink); }
+.pi-name{ font-weight:500; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pi-meta{ font-size:11.5px; color:var(--muted); grid-row:2; } .pi-meta b{ font-family:var(--mono); color:var(--ink); font-weight:500; }
+.pitem .spark{ grid-row:1 / span 2; grid-column:2; }
+.spark rect.prev{ fill:#323234; } .spark rect.cur{ fill:#9C9CA2; }
+.pitem.sel .spark rect.cur{ fill:var(--pink); }
+.empty{ color:var(--muted); font-size:12.5px; padding:12px; margin:0; }
+.prod-detail{ display:flex; flex-direction:column; gap:18px; min-width:0; }
+.pd-head{ display:flex; flex-direction:column; gap:12px; }
+.pd-head h2{ font-size:32px; font-weight:700; letter-spacing:-.03em; line-height:1.1; }
+.funnel{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.f-step{ background:var(--card-2); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:4px; }
+.f-step .l{ font-size:10.5px; letter-spacing:.12em; color:var(--muted); } .f-step .v{ font-size:22px; font-weight:500; letter-spacing:-.02em; } .f-step .r{ font-size:11.5px; color:var(--ink-soft); }
+.f-step.final{ background:var(--card-3); } .f-step.final .v{ color:var(--pink); }
+
+footer{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:10.5px; color:var(--muted); letter-spacing:.08em; padding-top:6px; }
+
+@media (max-width:900px){
+  .kpis{ grid-template-columns:1fr 1fr; } .two{ grid-template-columns:1fr; }
+  .prod-layout{ grid-template-columns:1fr; } .prod-layout > *{ min-width:0; } .p-list{ position:static; max-height:300px; }
+  .readout{ display:none; }
+}
+@media (max-width:640px){
+  body{ padding-inline:14px; }
+  .nav{ gap:10px; } .lopes img{ height:26px; } .by{ display:none; }
+  .hero{ padding-top:22px; }
+  .kpi .value{ font-size:20px; }
+  .kpis-3{ grid-template-columns:1fr 1fr; } .kpis-3 > .kpi:first-child{ grid-column:1/-1; }
+  .news-slide{ flex-direction:column; align-items:flex-start; gap:12px; padding:20px 20px 34px; }
+  .news-dots{ left:20px; }
+  .cmp-toggle{ margin-left:0; }
+  .rank button{ grid-template-columns:22px minmax(0,1fr) 62px 72px 14px; gap:8px; } .r-cpl{ display:none; } .r-cpl.r-bud{ display:flex; }
+  .funnel{ grid-template-columns:1fr; }
+  .blob{ filter:blur(80px); } .b1{ width:440px; height:380px; } .b2{ width:380px; height:340px; } .b3{ display:none; }
+}
+@media (prefers-reduced-motion: reduce){ .news-track{ transition:none; } }
+
+/* ===== modo claro (escolhido pelo interruptor; o escuro é o padrão da marca) ===== */
+:root[data-mode="light"]{
+  color-scheme: light;
+  --bg:#F6F5F6; --card:#FFFFFF; --card-2:#F4F2F3; --card-3:#EAE7E9;
+  --line:rgba(20,18,20,.08); --line-2:rgba(20,18,20,.14);
+  --ink:#19181A; --ink-soft:#4B4A4F; --muted:#85848A;
+  --pink-soft:rgba(251,37,118,.10);
+  --good:#14905A; --warn:#C46E14;
+}
+[data-mode="light"] .b1{ background:rgba(251,37,118,.11); }
+[data-mode="light"] .b2{ background:rgba(20,18,20,.03); }
+[data-mode="light"] .dots{ background-image:linear-gradient(rgba(20,18,20,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(20,18,20,.04) 1px, transparent 1px); }
+[data-mode="light"] .spot{ background:radial-gradient(420px 320px at var(--mx) var(--my), rgba(251,37,118,.12), rgba(251,37,118,.035) 45%, transparent 72%); }
+
+[data-mode="light"] .tabs{ background:rgba(255,255,255,.7); }
+[data-mode="light"] .tab-btn:hover{ color:var(--ink); background:rgba(20,18,20,.05); }
+[data-mode="light"] .tab-btn.active,[data-mode="light"] .seg-btn.active{ background:var(--ink); border-color:var(--ink); color:#fff; }
+[data-mode="light"] .tag{ background:rgba(255,255,255,.7); }
+[data-mode="light"] .tag .v{ background:rgba(20,18,20,.07); color:var(--ink); }
+[data-mode="light"] .hero-title .soft{ color:rgba(20,18,20,.36); }
+[data-mode="light"] .pill-select{ background-color:#fff; color:var(--ink); }
+[data-mode="light"] .pill-select option{ background:#fff; color:var(--ink); }
+[data-mode="light"] .pill-select optgroup{ background:#F4F2F3; color:#85848A; }
+[data-mode="light"] .seg-btn{ background:#fff; }
+[data-mode="light"] .seg-btn:hover,[data-mode="light"] .clear-btn:hover{ color:var(--ink); border-color:rgba(20,18,20,.3); }
+/* botão selecionado não muda ao passar o mouse (senão a letra some no fundo escuro) */
+.seg-btn.active:hover{ color:#111; border-color:#fff; }
+[data-mode="light"] .seg-btn.active:hover{ color:#fff; border-color:var(--ink); }
+[data-mode="light"] .clear-btn{ background:#fff; }
+[data-mode="light"] .cmp-toggle input{ background:rgba(20,18,20,.15); } [data-mode="light"] .cmp-toggle input:checked{ background:var(--pink); }
+[data-mode="light"] .datebox{ border-color:var(--line-2); }
+[data-mode="light"] .glass{ background:rgba(255,255,255,.62); border-color:rgba(20,18,20,.08); }
+[data-mode="light"] .track{ background:rgba(20,18,20,.07); }
+[data-mode="light"] .news-dots button{ background:rgba(20,18,20,.2); } [data-mode="light"] .news-dots button.on{ background:var(--ink); }
+[data-mode="light"] .chart .grid{ stroke:rgba(20,18,20,.07); } [data-mode="light"] .chart .band{ fill:rgba(20,18,20,.03); }
+[data-mode="light"] .chart .dot{ stroke:#B5B3B8; } [data-mode="light"] .chart .cross{ stroke:rgba(20,18,20,.25); }
+[data-mode="light"] .r-bar span{ background:#B9B7BC; }
+[data-mode="light"] .more:hover,[data-mode="light"] .search:focus-within{ border-color:rgba(20,18,20,.3); }
+[data-mode="light"] .search input{ color:var(--ink); }
+[data-mode="light"] .spark rect.prev{ fill:#DEDBDE; } [data-mode="light"] .spark rect.cur{ fill:#8F8D93; }
+[data-mode="light"] .card,[data-mode="light"] .news,[data-mode="light"] .p-list{ box-shadow:0 1px 2px rgba(20,18,20,.03), 0 8px 24px -16px rgba(20,18,20,.18); }
+.logo-light{ display:none !important; }
+[data-mode="light"] .logo-dark{ display:none !important; } [data-mode="light"] .logo-light{ display:block !important; }
+
+/* interruptor de modo */
+.mode-switch{ position:relative; display:inline-flex; align-items:center; width:62px; height:32px; border-radius:999px; border:1px solid var(--line-2); background:var(--card); cursor:pointer; padding:0; flex:none; }
+.mode-switch svg{ position:absolute; top:50%; width:15px; height:15px; margin-top:-7.5px; fill:none; stroke:var(--muted); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; z-index:1; transition:stroke .2s; }
+.mode-switch .i-moon{ left:9px; } .mode-switch .i-sun{ right:9px; }
+.mode-switch .knob{ position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:var(--card-3); transition:transform .25s; }
+[data-mode="light"] .mode-switch .knob{ transform:translateX(30px); }
+.mode-switch .i-moon{ stroke:var(--ink); } [data-mode="light"] .mode-switch .i-moon{ stroke:var(--muted); } [data-mode="light"] .mode-switch .i-sun{ stroke:var(--ink); }
+.nav-right{ display:flex; align-items:center; gap:14px; }
+@media (max-width:640px){ .nav-right .by{ display:none; } }
+
+/* resumo em uma frase */
+.summary{ margin:-4px 0 0; font-size:16px; line-height:1.5; color:var(--ink); max-width:760px; }
+.hero-sub .delta{ margin-left:2px; }
+
+/* ajuda (?) */
+.help{ display:inline-grid; place-items:center; width:15px; height:15px; border-radius:50%; border:1px solid var(--line-2); color:var(--muted); font-size:9.5px; font-weight:600; letter-spacing:0; cursor:help; position:relative; vertical-align:1px; margin-left:4px; text-transform:none; }
+.help:hover,.help:focus{ color:var(--ink); border-color:var(--ink-soft); outline:none; }
+.help::after{ content:attr(data-tip); position:absolute; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%); width:230px; padding:9px 11px; border-radius:8px;
+  background:#232325; color:#fff; border:1px solid rgba(255,255,255,.12); font:400 12px/1.45 "Epilogue",sans-serif; letter-spacing:0; text-align:left; white-space:normal;
+  display:none; pointer-events:none; z-index:40; }
+.help:hover::after,.help:focus::after{ display:block; }
+@media (max-width:640px){ .help::after{ position:fixed; left:16px; right:16px; bottom:auto; top:auto; width:auto; transform:none; margin-top:22px; } }
+.kpi:last-child .help::after{ left:auto; right:-10px; transform:none; }
+
+/* anúncios em destaque */
+.ads-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.ad{ background:var(--card-2); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+.ad-thumb{ position:relative; aspect-ratio:21/9; display:grid; place-items:center; background:linear-gradient(135deg, var(--card-3), var(--card-2)); }
+.ad-thumb svg{ width:34px; height:34px; fill:none; stroke:var(--muted); stroke-width:1.5; stroke-linejoin:round; }
+.ad-thumb.vid svg{ fill:var(--muted); stroke:none; }
+.ad:first-child .ad-thumb svg{ stroke:var(--pink); } .ad:first-child .ad-thumb.vid svg{ fill:var(--pink); }
+.ad-rank{ position:absolute; left:10px; top:10px; font-size:11px; font-weight:600; background:var(--card); border:1px solid var(--line-2); border-radius:4px; padding:2px 7px; }
+.ad-type{ position:absolute; right:10px; top:10px; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.ad-body{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:5px; flex:1; }
+.ad-prod{ font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.ad-body h3{ font-size:14.5px; font-weight:600; line-height:1.3; }
+.ad-nums{ display:flex; gap:14px; font-size:12px; color:var(--muted); margin-top:2px; } .ad-nums b{ color:var(--ink); font-weight:600; font-size:14px; }
+.ad:first-child .ad-nums span:first-child b{ color:var(--pink); }
+.ad-link{ margin-top:auto; padding-top:8px; font-size:12.5px; color:var(--ink); text-decoration:none; font-weight:500; }
+.ad-link:hover{ color:var(--pink); }
+.ads-note{ margin:12px 0 0; font-size:11.5px; color:var(--muted); }
+@media (max-width:900px){ .ads-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:640px){ .ads-grid{ grid-template-columns:1fr; } .summary{ font-size:15px; } }
+
+/* ===== versão publicada ===== */
+.ad-thumb{ aspect-ratio:16/10; overflow:hidden; }
+.ad-thumb img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; }
+.ad-rank,.ad-type{ z-index:1; }
+.ad-thumb.has-img .ad-type{ background:rgba(13,13,14,.72); color:#fff; border-radius:4px; padding:2px 7px; }
+.r-tag{ display:inline-block; margin-left:8px; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line-2); border-radius:4px; padding:1px 6px; vertical-align:2px; }
+.kpi-saldo[data-level="baixo"] .fill{ background:var(--warn); }
+.kpi-saldo[data-level="baixo"] #saldo-dias{ color:var(--warn); }
+.load-err{ background:var(--card); border:1px solid var(--line-2); border-radius:var(--r); padding:18px 20px; color:var(--ink-soft); }
+.eng-empty{ color:var(--muted); font-size:13px; margin:0; }
+.ads-empty{ grid-column:1/-1; margin:0; padding:6px 2px; }
+/* ===== Perfil ===== */
+.kpis.five{ grid-template-columns:repeat(5,minmax(0,1fr)); }
+@media (max-width:1100px){ .kpis.five{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:640px){ .kpis.five{ grid-template-columns:1fr 1fr; } .kpis.five .kpi-saldo{ grid-column:1/-1; } }
+.sp-note{ margin:12px 0 0; font-size:12px; line-height:1.55; color:var(--muted); max-width:860px; } .sp-note b{ color:var(--ink-soft); font-weight:600; }
+.sp-two{ display:grid; grid-template-columns:minmax(0,2.4fr) minmax(0,1fr); gap:22px; align-items:center; }
+.sp-legend{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:11px; color:var(--muted); margin:8px 0 0; letter-spacing:.04em; }
+.sp-legend .sw{ display:inline-block; width:12px; height:10px; border-radius:2px; margin-left:6px; }
+.sp-legend .sw.bar{ background:var(--pink); opacity:.75; margin-left:0; } .sp-legend .sw.ln{ height:2px; background:var(--ink-soft); }
+.chart .sp-bar{ fill:var(--pink); opacity:.78; } .chart .sp-bar.off{ fill:#5A5A5E; opacity:.55; }
+.chart .sp-cum{ fill:none; stroke:var(--ink-soft); stroke-width:1.8; stroke-dasharray:4 3; }
+.chart .ax.r{ fill:var(--ink-soft); }
+[data-mode="light"] .chart .sp-bar.off{ fill:#B5B3B8; }
+.sp-goal{ margin-top:4px; max-width:560px; }
+.sp-goal-top{ display:flex; justify-content:space-between; gap:10px; font-size:11px; letter-spacing:.08em; color:var(--ink-soft); margin-bottom:6px; text-transform:uppercase; }
+.sp-goal .track{ height:8px; border-radius:4px; background:rgba(255,255,255,.08); overflow:hidden; }
+[data-mode="light"] .sp-goal .track{ background:rgba(20,18,20,.08); }
+.sp-goal .fill{ height:100%; background:linear-gradient(90deg,var(--pink-700),var(--pink)); border-radius:4px; }
+.sp-camps{ display:flex; flex-direction:column; gap:10px; }
+.sp-camp{ background:var(--card-2); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,3fr); gap:14px; align-items:center; }
+.sp-camp h3{ font-size:14px; font-weight:600; line-height:1.35; overflow-wrap:anywhere; }
+.sp-camp .sub{ font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; margin-top:4px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.sp-camp .sub .on{ width:7px; height:7px; border-radius:2px; background:var(--good); display:inline-block; }
+.sp-stats{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+.sp-stats div{ display:flex; flex-direction:column; min-width:0; }
+.sp-stats b{ font-size:15px; font-weight:600; font-family:var(--mono); white-space:nowrap; }
+.sp-stats span{ font-size:10.5px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; }
+.sp-sort{ margin:-4px 0 14px; }
+.ad-date{ font-size:11px; color:var(--muted); }
+.ad-cap{ font-size:13px; font-weight:500; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin:0; }
+.ad-nums.wrap3{ flex-wrap:wrap; gap:6px 14px; }
+@media (max-width:900px){ .sp-two{ grid-template-columns:1fr; } .sp-camp{ grid-template-columns:1fr; } .sp-stats{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:480px){ .sp-stats{ grid-template-columns:1fr 1fr; } }
+.wordmark{ font-weight:800; font-size:20px; letter-spacing:.16em; color:var(--ink); line-height:1; }
+.wordmark small{ display:block; font-size:9.5px; font-weight:600; letter-spacing:.22em; color:var(--muted); margin-top:4px; }
+.sp-hint{ margin:10px 0 0; font-size:12.5px; color:var(--muted); max-width:640px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="dots"></span><span class="spot"></span></div>
+<div class="wrap">
+
+  <header class="nav">
+    <span class="lopes"><span class="wordmark">ENGEFEL<small>CRESCIMENTO NO INSTAGRAM</small></span></span>
+    <nav class="tabs" role="tablist" id="prof-tabs"></nav>
+    <div class="nav-right">
+      <span class="by mono">by <img src="assets/logo-luziac-branco.png" alt="LUZIAC marketing imobiliário" class="luziac logo-dark"><img src="assets/logo-luziac.png" alt="LUZIAC marketing imobiliário" class="luziac logo-light"></span>
+      <button type="button" class="mode-switch" id="mode-switch" role="switch" aria-checked="false" aria-label="Modo claro">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="knob"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== PERFIL (uma aba por perfil; o mesmo layout serve aos dois) ===== -->
+  <div class="tab-panel active" data-panel="perfil" role="tabpanel">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="tag mono"><span class="v">INSTAGRAM</span><span id="sp-tag">Perfil</span><span class="live"></span></span>
+        <dl class="readout mono">
+          <div><dt>PERFIL</dt><dd id="sp-user" style="text-transform:none">—</dd></div>
+          <div><dt>ATUALIZADO</dt><dd id="sp-updated">—</dd></div>
+          <div><dt>CAMPANHAS DE PERFIL</dt><dd id="sp-camps">—</dd></div>
+          <div><dt>ORÇAMENTO/DIA</dt><dd id="sp-budget" style="text-transform:none">—</dd></div>
+          <div><dt>POSTS</dt><dd id="sp-media">—</dd></div>
+        </dl>
+      </div>
+      <h1 class="hero-title"><span class="grad" id="sp-followers">—</span> seguidores<br><span class="soft" id="sp-title">carregando…</span></h1>
+      <p class="hero-sub"><span id="sp-period"></span> <span class="delta" id="sp-new-d"></span></p>
+      <p class="summary" id="sp-summary"></p>
+      <p class="sp-hint" id="sp-hint" hidden></p>
+      <div class="sp-goal" id="sp-goal" hidden>
+        <div class="sp-goal-top mono"><span id="sp-goal-l"></span><span id="sp-goal-r"></span></div>
+        <div class="track"><div class="fill" id="sp-goal-fill"></div></div>
+      </div>
+
+      <div class="filter-row">
+        <div class="seg" id="sp-periods">
+          <button type="button" class="seg-btn active" data-p="cur" title="Os 7 dias completos mais recentes. O dia de hoje não entra.">Últimos 7 dias</button>
+          <button type="button" class="seg-btn" data-p="month" title="Do dia 1 até ontem, comparado com o mesmo período do mês anterior.">Este mês</button>
+          <button type="button" class="seg-btn" data-p="d30" title="Os 30 dias completos mais recentes, comparados com os 30 anteriores.">Últimos 30 dias</button>
+          <button type="button" class="seg-btn" data-p="custom">Personalizado</button>
+        </div>
+        <label class="cmp-toggle" title="Compara com o período imediatamente anterior"><input type="checkbox" id="sp-cmp" checked> Comparar com período anterior</label>
+        <span class="custom-period" id="sp-custom" hidden>
+          <input type="date" id="sp-from" class="datebox" aria-label="De">
+          <span class="to mono">até</span>
+          <input type="date" id="sp-to" class="datebox" aria-label="Até">
+        </span>
+      </div>
+
+      <div class="kpis five">
+        <div class="kpi glass"><span class="label mono">VISUALIZAÇÕES <span class="help" tabindex="0" role="note" aria-label="Quantas vezes os conteúdos do perfil (posts, Reels e stories) foram vistos no período, segundo o Instagram. Inclui as vezes em que apareceram como anúncio." data-tip="Quantas vezes os conteúdos do perfil (posts, Reels e stories) foram vistos no período, segundo o Instagram. Inclui as vezes em que apareceram como anúncio.">?</span></span><span class="value mono" id="sp-views">—</span><span class="delta" id="sp-views-d"></span></div>
+        <div class="kpi glass"><span class="label mono">VISITAS AO PERFIL <span class="help" tabindex="0" role="note" aria-label="Quantas vezes alguém abriu o perfil depois de interagir com um anúncio da conta, segundo o Meta." data-tip="Quantas vezes alguém abriu o perfil depois de interagir com um anúncio da conta, segundo o Meta.">?</span></span><span class="value mono" id="sp-visits">—</span><span class="delta" id="sp-visits-d"></span></div>
+        <div class="kpi glass"><span class="label mono">INTERAÇÕES <span class="help" tabindex="0" role="note" aria-label="Curtidas, comentários, salvamentos, compartilhamentos e respostas nos conteúdos do perfil no período, segundo o Instagram." data-tip="Curtidas, comentários, salvamentos, compartilhamentos e respostas nos conteúdos do perfil no período, segundo o Instagram.">?</span></span><span class="value mono" id="sp-inter">—</span><span class="delta" id="sp-inter-d"></span></div>
+        <div class="kpi glass"><span class="label mono">CUSTO POR SEGUIDOR <span class="help" tabindex="0" role="note" aria-label="Investimento nas campanhas de perfil (engajamento e Reels) dividido pelos novos seguidores do período. Os novos seguidores incluem quem seguiu sem passar por anúncio." data-tip="Investimento nas campanhas de perfil (engajamento e Reels) dividido pelos novos seguidores do período. Os novos seguidores incluem quem seguiu sem passar por anúncio.">?</span></span><span class="value mono" id="sp-cpf">—</span><span class="delta" id="sp-cpf-d"></span></div>
+        <div class="kpi glass kpi-saldo" id="sp-saldo"><span class="label mono">FUNDOS DISPONÍVEIS <span class="help" tabindex="0" role="note" aria-label="“Fundos disponíveis” da conta de anúncios Engefel no Gerenciador (limite de gastos menos o valor gasto, mais o que já foi gasto e ainda não foi cobrado). A conta é a mesma para os dois perfis. Os dias estimados usam o gasto médio da conta inteira na última semana." data-tip="“Fundos disponíveis” da conta de anúncios Engefel no Gerenciador (limite de gastos menos o valor gasto, mais o que já foi gasto e ainda não foi cobrado). A conta é a mesma para os dois perfis. Os dias estimados usam o gasto médio da conta inteira na última semana.">?</span></span><span class="value mono" id="sp-saldo-valor">—</span>
+          <div class="track"><div class="fill" id="sp-saldo-fill"></div></div>
+          <span class="saldo-foot mono"><span id="sp-saldo-dias"></span><span id="sp-saldo-ritmo"></span></span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M18 8v6M15 11h6"/></svg></span>
+        <div><h2>Novos seguidores por dia</h2><span class="card-sub" id="sp-fchart-sub"></span></div></div>
+      <svg id="sp-fchart" class="chart" role="img" aria-label="Novos seguidores por dia"></svg>
+      <p class="sp-legend mono"><span class="sw bar"></span>novos seguidores no dia <span class="sw ln"></span>soma no período</p>
+      <p class="ads-note sp-note"><b>Sobre estes números:</b> o Instagram só informa os novos seguidores dos últimos 30 dias, e só para perfis com 100 seguidores ou mais. O painel guarda esse dado a cada hora desde que foi criado (dez/2026), então o histórico vai aumentando com o tempo; antes disso, os períodos mais longos aparecem sem esse dado. O dia mais recente pode aparecer zerado ou baixo até o Instagram fechar a contagem do dia, e se corrige sozinho nas atualizações seguintes. O custo por seguidor divide o investimento das campanhas de perfil por todos os novos seguidores, inclusive quem seguiu sem ver anúncio.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div><h2>Visualizações por dia</h2><span class="card-sub" id="sp-vchart-sub"></span></div></div>
+      <div class="sp-two">
+        <svg id="sp-vchart" class="chart" role="img" aria-label="Visualizações por dia"></svg>
+        <div class="dpanel"><h3 class="mono">QUEM VIU</h3><svg viewBox="0 0 120 120" class="donut" id="d-spwho"></svg><div class="dleg" id="l-spwho"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2-8z"/></svg></span>
+        <div><h2>Campanhas de perfil</h2><span class="card-sub" id="sp-camp-sub"></span></div></div>
+      <div class="sp-camps" id="sp-camp-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 9l5 2.5-5 2.5z"/><path d="M8 21h8"/></svg></span>
+        <div><h2>Anúncios que mais levaram ao perfil</h2><span class="card-sub" id="sp-ads-sub">Últimos 7 dias</span></div></div>
+      <div class="ads-grid" id="sp-ads"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+        <div><h2>Posts do perfil</h2><span class="card-sub" id="sp-posts-sub">Publicados nos últimos 60 dias</span></div></div>
+      <div class="seg sp-sort" id="sp-sort"><button type="button" class="seg-btn active" data-s="date">Mais recentes</button><button type="button" class="seg-btn" data-s="views">Mais vistos</button><button type="button" class="seg-btn" data-s="inter">Mais interações</button></div>
+      <div class="ads-grid" id="sp-posts"></div>
+    </section>
+  </div>
+
+  <footer class="mono"><span>DADOS · META ADS E INSTAGRAM VIA WINDSOR.AI · ATUALIZA DE HORA EM HORA</span><span id="foot-updated"></span></footer>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>/* ===== Painel Engefel · crescimento no Instagram (uma aba por perfil) =====
+   Lê metrics.json (Meta Ads e Instagram via Windsor.ai), gravado de hora em hora pelo GitHub Action. */
+/* =============== utilidades =============== */
+const DAY = 864e5;
+const toD = s => new Date(s+'T12:00:00Z');
+const iso = d => d.toISOString().slice(0,10);
+const add = (s,k) => iso(new Date(toD(s).getTime()+k*DAY));
+const diff = (a,b) => Math.round((toD(b)-toD(a))/DAY);
+const daysIn = (a,b) => { const o=[]; for (let s=a; s<=b; s=add(s,1)) o.push(s); return o; };
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const MES3 = MESES.map(m=>m.slice(0,3));
+const ymd = s => s.split('-').map(Number);
+const fD = s => { const [,m,d]=ymd(s); return d+'/'+MES3[m-1]; };
+const fRange = (a,b) => { if (a===b) return fD(a); const A=ymd(a), B=ymd(b); return (A[0]===B[0]&&A[1]===B[1]) ? A[2]+' a '+fD(b) : fD(a)+' a '+fD(b); };
+const dayLbl = s => { const [,m,d]=ymd(s); return String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0'); };
+const longDay = (s,o) => toD(s).toLocaleDateString('pt-BR',{timeZone:'UTC',...o}).replace('.','');
+const monthName = s => MESES[ymd(s)[1]-1];
+const cap1 = s => s.charAt(0).toUpperCase()+s.slice(1);
+
+const brl = (v,d=0) => (v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:d,maximumFractionDigits:d});
+const int = v => Math.round(v||0).toLocaleString('pt-BR');
+const pct = v => { const r=Math.round(v*100); return (r>0?'+':r<0?'−':'') + Math.abs(r) + '%'; };
+const pct2 = v => (v*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
+const dec1 = v => v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const cpl = (s,l) => l>0 ? s/l : null;
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function chg(d, goodWhenUp){ if (!isFinite(d)) return ''; const cls = (goodWhenUp==null || Math.round(d*100)===0) ? 'neutral' : (d>=0 ? (goodWhenUp?'up-good':'up-bad') : (goodWhenUp?'down-bad':'down-good'));
+  return `<span class="chg ${cls}">${pct(d)}</span>`; }
+const leadsTxt = n => int(n)+(n===1?' lead':' leads');
+
+let M, T, Y, L7, P7, MON, MONP, LM, LMP, UPD='—';
+function setup(){
+  T = M.today; Y = add(T,-1);
+  L7 = [add(T,-7), Y]; P7 = [add(T,-14), add(T,-8)];
+  const [yy,mm,dd] = ymd(Y);
+  MON = [Y.slice(0,8)+'01', Y];
+  const pm = mm===1 ? [yy-1,12] : [yy,mm-1], pmDays = new Date(Date.UTC(pm[0],pm[1],0)).getUTCDate();
+  const pmStart = `${pm[0]}-${String(pm[1]).padStart(2,'0')}-01`;
+  MONP = [pmStart, `${pmStart.slice(0,8)}${String(Math.min(dd,pmDays)).padStart(2,'0')}`];
+  const firstThis = T.slice(0,8)+'01', lmEnd = add(firstThis,-1), lmStart = lmEnd.slice(0,8)+'01';
+  LM = [lmStart, lmEnd]; LMP = [add(lmStart,-1).slice(0,8)+'01', add(lmStart,-1)];
+}
+function donut(id, data){
+  const svg=$('#d-'+id), leg=$('#l-'+id), entries=Object.entries(data).filter(([,v])=>v>0);
+  if (!entries.length){ svg.innerHTML=''; leg.innerHTML='<p class="eng-empty">Sem dados no período.</p>'; return; }
+  const total=entries.reduce((a,[,v])=>a+v,0); let ang=-Math.PI/2; const R=50, r=36, cx=60, cy=60;
+  const arc=(a0,a1)=>{ const L=a1-a0>Math.PI?1:0, p=(a,rad)=>[cx+rad*Math.cos(a), cy+rad*Math.sin(a)];
+    const [x0,y0]=p(a0,R),[x1,y1]=p(a1,R),[x2,y2]=p(a1,r),[x3,y3]=p(a0,r);
+    return `M${x0},${y0} A${R},${R} 0 ${L} 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 ${L} 0 ${x3},${y3} Z`; };
+  const top=entries.slice().sort((a,b)=>b[1]-a[1])[0];
+  const GR=['#8E8E94','#5E5E63','#C9C9CE','#434346','#A9A9AE','#2F2F32','#77777C']; let gi=0; const COL=entries.map(e=>e===top?'#FB2576':GR[gi++%GR.length]);
+  svg.innerHTML=entries.map(([k,v],i)=>{ const a0=ang, a1=ang+Math.max(v/total*Math.PI*2-(entries.length>1?0.025:0.0001),0.001); ang+=v/total*Math.PI*2;
+      return `<path d="${arc(a0,a1)}" fill="${COL[i]}"><title>${esc(k)}: ${int(v)} (${Math.round(v/total*100)}%)</title></path>`; }).join('')
+    +`<text x="60" y="58" text-anchor="middle" class="d-big">${Math.round(top[1]/total*100)}%</text><text x="60" y="73" text-anchor="middle" class="d-small">${esc(top[0])}</text>`;
+  leg.innerHTML=entries.map(([k,v],i)=>`<div class="item"><span class="sw" style="background:${COL[i]}"></span>${esc(k)}<span class="pct">${Math.round(v/total*100)}%</span></div>`).join('');
+}
+function perText(per, R){ return per==='cur'?'Últimos 7 dias':per==='month'?`${cap1(monthName(MON[0]))}, até ontem`:per==='last'?cap1(monthName(LM[0])):fRange(R.a,R.b); }
+
+function init(data){
+  M=data; setup();
+  const up=new Date(M.updatedAt);
+  UPD=up.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).replace('.','').replace(',',' ·');
+  $('#foot-updated').textContent='ATUALIZADO EM '+UPD.toUpperCase();
+  spInit();
+}
+fetch('metrics.json?t='+Date.now(),{cache:'no-store'}).then(r=>{ if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data=>init(data)).catch(err=>{
+  console.error(err);
+  $('#sp-title').textContent='dados indisponíveis';
+  $('.hero').insertAdjacentHTML('beforeend','<p class="load-err">Não foi possível carregar os dados agora. Tente atualizar a página em alguns minutos.</p>');
+});
+
+/* luz que acompanha o mouse, só no topo */
+(function(){ const sky=$('#sky'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  addEventListener('pointermove',e=>{ if (e.clientY+scrollY>760) return; sky.style.setProperty('--mx',e.clientX+'px'); sky.style.setProperty('--my',(e.clientY+scrollY)+'px'); },{passive:true}); })();
+
+/* modo claro / escuro: escuro é o padrão; a escolha fica lembrada neste navegador */
+(function(){ const root=document.documentElement, btn=$('#mode-switch');
+  const apply=m=>{ if (m==='light') root.dataset.mode='light'; else delete root.dataset.mode; btn.setAttribute('aria-checked', m==='light'); btn.setAttribute('aria-label', m==='light'?'Modo escuro':'Modo claro'); };
+  let saved=null; try{ saved=localStorage.getItem('dash-mode'); }catch(e){}
+  apply(saved==='light'?'light':'dark');
+  btn.addEventListener('click',()=>{ const m=root.dataset.mode==='light'?'dark':'light'; apply(m); try{ localStorage.setItem('dash-mode',m); }catch(e){} });
+})();
+</script>
+<script>/* ===== Perfil (Instagram + campanhas de perfil), uma aba por perfil =====
+   M.profiles[chave] traz o Instagram do perfil e as campanhas do Meta que levam até ele.
+   Números do perfil = Instagram (visualizações, novos seguidores, interações).
+   Números das campanhas = Meta Ads. A campanha vai para o perfil pelo nome (ver scripts/fetch_windsor.py). */
+
+/* Meta de seguidores por perfil (opcional). Ex.: { target:3000, until:'2026-12-31' } — null esconde a barra. */
+const SP_GOALS = { ferrovia:null, inc:null };
+let SP_GOAL = null, SP_KEY = null;
+
+let SP, spPer='cur', spRange=null, spCmp=true, spSort='date', spMin=null;
+const spNum = v => v==null ? null : v;
+function spDayVals(d){ return (SP.daily||{})[d] || null; }   /* [views, reach, newFollowers, interactions, engaged, viewsNonFollowers] */
+function spRangeOf(per, rng){
+  if (per==='cur') return { a:L7[0], b:L7[1], pa:P7[0], pb:P7[1] };
+  if (per==='month') return { a:MON[0], b:MON[1], pa:MONP[0], pb:MONP[1] };
+  if (per==='d30') return { a:add(T,-30), b:Y, pa:add(T,-60), pb:add(T,-31) };
+  const [a,b]=rng, len=diff(a,b)+1, pa=add(a,-len);
+  return { a, b, pa: pa>=spMin?pa:null, pb: pa>=spMin?add(a,-1):null, len };
+}
+/* soma do Instagram no período; "nf" (novos seguidores) fica null se nenhum dia do período tem o dado */
+function spIg(a,b){ const r={ views:0, reach:0, nf:null, inter:0, nonf:0, days:0 };
+  for (const d of daysIn(a,b)){ const v=spDayVals(d); if (!v) continue; r.days++;
+    r.views+=v[0]||0; r.inter+=v[3]||0; r.nonf+=v[5]||0; if (v[2]!=null) r.nf=(r.nf||0)+v[2]; }
+  return r; }
+/* soma das campanhas de perfil no Meta: [spend, impr, visitas, thruplays, engajamento, plays 3s] */
+function spAds(a,b,camps){ const r={ spend:0, impr:0, visits:0, thru:0, eng:0, plays:0 };
+  for (const c of (camps||Object.keys(SP.ads||{}))){ const dd=(SP.ads||{})[c]; if (!dd) continue;
+    for (const d in dd){ if (d>=a && d<=b){ const v=dd[d]; r.spend+=v[0]; r.impr+=v[1]; r.visits+=v[2]; r.thru+=v[3]; r.eng+=v[4]; r.plays+=v[5]; } } }
+  return r; }
+const spK = v => v>=1e6 ? (v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi' : v>=1e4 ? (v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil' : int(v);
+const spDelta = (cur, prev, goodUp, fmt) => (prev==null||!prev||cur==null) ? '' : chg(cur/prev-1, goodUp)+`<span class="prev">${fmt(prev)} antes</span>`;
+
+/* barras (valor do dia) + linha tracejada (soma acumulada) com eixo da linha à direita */
+function spBarChart(svg, days, vals, opts={}){
+  const W=900, H=230, P={l:34,r:opts.cum?40:14,t:16,b:30}, n=days.length, step=Math.max(1,Math.ceil(n/9));
+  const v0=vals.map(v=>v||0), mx=Math.max(1,...v0)*1.15, cw=(W-P.l-P.r)/n;
+  const x=i=>P.l+cw*i+cw/2, y=v=>P.t+(1-v/mx)*(H-P.t-P.b);
+  const sel=opts.sel, bw=Math.max(2,Math.min(26,cw*0.62));
+  let cum=0; const cs=v0.map((v,i)=>(!sel||i>=sel[0])?(cum+=v):null), cmx=Math.max(1,cum)*1.1, yc=v=>P.t+(1-v/cmx)*(H-P.t-P.b);
+  const grid=[0,.5,1].map(f=>{ const v=Math.round(mx/1.15*f); return `<line class="grid" x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${P.l-8}" y="${y(v)+4}" text-anchor="end">${opts.fmtAx?opts.fmtAx(v):v}</text>`
+    +(opts.cum?`<text class="ax r" x="${W-P.r+6}" y="${yc(Math.round(cmx/1.1*f))+4}">${Math.round(cmx/1.1*f)}</text>`:''); }).join('');
+  const bars=v0.map((v,i)=>{ const h=Math.max(vals[i]==null?0:1.5,(H-P.b)-y(v)); return `<rect class="sp-bar ${sel&&(i<sel[0]||i>sel[1])?'off':''}" x="${x(i)-bw/2}" y="${(H-P.b)-h}" width="${bw}" height="${h}" rx="2"/>`; }).join('');
+  const pts=cs.map((v,i)=>v==null?null:[x(i),yc(v)]).filter(Boolean);
+  const line=opts.cum&&pts.length>1?`<path class="sp-cum" d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`:'';
+  const labels=days.map((d,i)=>(i%step===0&&(n-1-i>=step/2||i===n-1))||i===n-1?`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${dayLbl(d)}</text>`:'').join('');
+  const hits=days.map((d,i)=>`<rect class="hit" data-i="${i}" x="${x(i)-cw/2}" y="0" width="${cw}" height="${H}"/>`).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`${grid}${bars}${line}<line class="cross" x1="0" x2="0" y1="${P.t}" y2="${H-P.b}" style="opacity:0"/>${hits}`;
+  const tip=$('#tip'), cross=svg.querySelector('.cross');
+  svg.querySelectorAll('.hit').forEach(h=>{ const i=+h.dataset.i;
+    const show=e=>{ cross.setAttribute('x1',x(i)); cross.setAttribute('x2',x(i)); cross.style.opacity=1;
+      tip.innerHTML=`<b>${longDay(days[i],{weekday:'short',day:'numeric',month:'short'})}</b><br>`+opts.tip(i, cs[i]); tip.classList.add('show');
+      if (e){ tip.style.left=e.clientX+'px'; tip.style.top=(e.clientY-14)+'px'; } };
+    h.addEventListener('pointerenter',show); h.addEventListener('pointermove',show);
+    h.addEventListener('pointerleave',()=>{ tip.classList.remove('show'); cross.style.opacity=0; }); });
+}
+function spLineChart(svg, days, vals, opts={}){
+  const W=900, H=230, P={l:46,r:14,t:16,b:30}, n=days.length, step=Math.max(1,Math.ceil(n/9));
+  const mx=Math.max(1,...vals.map(v=>v||0))*1.15, x=i=>n>1?P.l+i*(W-P.l-P.r)/(n-1):(P.l+W-P.r)/2, y=v=>P.t+(1-v/mx)*(H-P.t-P.b), cw=n>1?(W-P.l-P.r)/(n-1):W;
+  const sel=opts.sel, pts=vals.map((v,i)=>[x(i),y(v||0)]);
+  const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const area=n>1?path+` L${x(n-1)},${H-P.b} L${x(0)},${H-P.b} Z`:'';
+  const grid=[0,.5,1].map(f=>{ const v=Math.round(mx/1.15*f); return `<line class="grid" x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${P.l-8}" y="${y(v)+4}" text-anchor="end">${spK(v)}</text>`; }).join('');
+  const band=sel?`<rect class="band" x="${x(sel[0])-14}" y="${P.t-6}" width="${x(sel[1])-x(sel[0])+28}" height="${H-P.t-P.b+6}" rx="10"/>`:'';
+  const labels=days.map((d,i)=>(i%step===0&&(n-1-i>=step/2||i===n-1))||i===n-1?`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${dayLbl(d)}</text>`:'').join('');
+  const r=n>40?1.8:n>16?2.6:3.5, dots=pts.map((p,i)=>`<circle class="dot ${!sel||(i>=sel[0]&&i<=sel[1])?'on':''}" cx="${p[0]}" cy="${p[1]}" r="${r}"/>`).join('');
+  const hits=pts.map((p,i)=>`<rect class="hit" data-i="${i}" x="${p[0]-cw/2}" y="0" width="${cw}" height="${H}"/>`).join('');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<defs><linearGradient id="${svg.id}-g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FB2576" stop-opacity=".12"/><stop offset="1" stop-color="#FB2576" stop-opacity="0"/></linearGradient></defs>
+    ${band}${grid}<path d="${area}" fill="url(#${svg.id}-g)"/><path class="line" d="${path}"/>${dots}${labels}<line class="cross" x1="0" x2="0" y1="${P.t}" y2="${H-P.b}" style="opacity:0"/>${hits}`;
+  const tip=$('#tip'), cross=svg.querySelector('.cross');
+  svg.querySelectorAll('.hit').forEach(h=>{ const i=+h.dataset.i;
+    const show=e=>{ cross.setAttribute('x1',x(i)); cross.setAttribute('x2',x(i)); cross.style.opacity=1;
+      tip.innerHTML=`<b>${longDay(days[i],{weekday:'short',day:'numeric',month:'short'})}</b><br>`+opts.tip(i); tip.classList.add('show');
+      if (e){ tip.style.left=e.clientX+'px'; tip.style.top=(e.clientY-14)+'px'; } };
+    h.addEventListener('pointerenter',show); h.addEventListener('pointermove',show);
+    h.addEventListener('pointerleave',()=>{ tip.classList.remove('show'); cross.style.opacity=0; }); });
+}
+
+function spRender(){
+  const R=spRangeOf(spPer,spRange), m=spIg(R.a,R.b), o=spCmp&&R.pa?spIg(R.pa,R.pb):null;
+  const ad=spAds(R.a,R.b), oad=spCmp&&R.pa?spAds(R.pa,R.pb):null;
+  const when = spPer==='cur'?'nos últimos 7 dias':spPer==='month'?`em ${monthName(MON[0])}`:spPer==='d30'?'nos últimos 30 dias':(R.a===R.b?`em ${fD(R.a)}`:`de ${fRange(R.a,R.b)}`);
+  $('#sp-title').textContent = m.nf!=null ? `+${int(m.nf)} novos ${when}` : `novos seguidores ${when}: sem dado do Instagram`;
+  const few=(SP.followers||0)<100; $('#sp-hint').hidden=!(few&&m.nf==null);
+  $('#sp-hint').textContent=few?`O Instagram só informa novos seguidores dia a dia quando o perfil passa de 100 seguidores. Até lá, acompanhe pelo total no topo: ${spHistTxt()}`:'';
+  $('#sp-period').textContent = fRange(R.a,R.b)+(spPer==='custom'?'':', sem contar hoje')+(o&&R.pa?' · vs. '+fRange(R.pa,R.pb):'');
+  $('#sp-new-d').innerHTML = o&&o.nf!=null ? `<span class="prev">${int(o.nf)} novos no período anterior</span>`+(o.nf?chg(m.nf/o.nf-1,true):'') : '';
+  $('#sp-views').textContent=spK(m.views); $('#sp-views-d').innerHTML=o?spDelta(m.views,o.views,true,spK):'';
+  $('#sp-visits').textContent=int(ad.visits); $('#sp-visits-d').innerHTML=oad?spDelta(ad.visits,oad.visits,true,int):'';
+  $('#sp-inter').textContent=int(m.inter); $('#sp-inter-d').innerHTML=o?spDelta(m.inter,o.inter,true,int):'';
+  const cpf=m.nf?ad.spend/m.nf:null, ocpf=o&&o.nf&&oad?oad.spend/o.nf:null;
+  $('#sp-cpf').textContent=cpf!=null?brl(cpf,2):'—';
+  $('#sp-cpf-d').innerHTML=cpf!=null&&ocpf?chg(cpf/ocpf-1,false)+`<span class="prev">${brl(ocpf,2)} antes</span>`:(ad.spend?`<span class="prev">${brl(ad.spend)} investidos</span>`:'');
+
+  /* frase-resumo: só fatos do período */
+  const days=daysIn(R.a,R.b), nfs=days.map(d=>{ const v=spDayVals(d); return v?v[2]:null; });
+  let best=-1; nfs.forEach((v,i)=>{ if (v!=null && (best<0 || v>nfs[best])) best=i; });
+  const nonPct=m.views?Math.round(m.nonf/m.views*100):null;
+  const lead=spPer==='cur'?'Semana':spPer==='month'?`${cap1(monthName(MON[0]))}, até ontem,`:spPer==='d30'?'Últimos 30 dias':'Período';
+  let txt=`${lead} com ${m.nf!=null?'+'+int(m.nf)+' novos seguidores e ':''}${spK(m.views)} visualizações no perfil`;
+  txt+= nonPct!=null&&nonPct>=50 ? `, ${nonPct}% delas de quem ainda não segue o perfil.` : '.';
+  if (best>=0 && nfs[best]>0 && days.length>1) txt+=` Melhor dia: ${longDay(days[best],{day:'numeric',month:'short'})}, com ${int(nfs[best])} novos seguidores.`;
+  if (o&&o.nf&&m.nf>o.nf) txt+=` São ${pct(m.nf/o.nf-1).replace('+','')} mais seguidores novos que no período anterior.`;
+  $('#sp-summary').textContent=txt;
+
+  /* gráficos: em 7 dias mostra também a semana anterior (cinza); nos outros, só o período */
+  let cd=days, sel=null;
+  if (spPer==='cur'){ cd=daysIn(P7[0],L7[1]); sel=[7,13]; }
+  const nf=cd.map(d=>{ const v=spDayVals(d); return v?v[2]:null; });
+  spBarChart($('#sp-fchart'), cd, nf, { sel, cum:true,
+    tip:(i,c)=>(nf[i]==null?'sem dado':`${int(nf[i])} novo${nf[i]===1?'':'s'} seguidor${nf[i]===1?'':'es'}`)+(c!=null?`<br>${int(c)} no período até aqui`:'') });
+  $('#sp-fchart-sub').textContent=fRange(cd[0],cd[cd.length-1])+(sel?' · barras cinza = 7 dias anteriores':'')+' · dado do Instagram (últimos 30 dias guardados a cada hora)';
+  const vv=cd.map(d=>{ const v=spDayVals(d); return v?v[0]:0; });
+  spLineChart($('#sp-vchart'), cd, vv, { sel, tip:i=>{ const v=spDayVals(cd[i])||[]; return `${int(v[0])} visualizações<br>${int(v[1])} contas alcançadas`+(v[2]!=null?`<br>${int(v[2])} novos seguidores`:''); } });
+  $('#sp-vchart-sub').textContent=fRange(cd[0],cd[cd.length-1])+(sel?' · faixa destacada = período escolhido':'')+' · alcance do dia no tooltip';
+  donut('spwho', m.views ? { 'Não seguidores':m.nonf, 'Seguidores':Math.max(0,m.views-m.nonf) } : {});
+  $$('#l-spwho .item').forEach(x=>x.title='Visualizações no período');
+
+  spRenderCamps(R); spRenderAds(); spRenderPosts();
+}
+const OBJ={ OUTCOME_ENGAGEMENT:'Engajamento', OUTCOME_AWARENESS:'Reconhecimento', OUTCOME_TRAFFIC:'Tráfego', OUTCOME_LEADS:'Leads' };
+const spCampName = c => String(c).replace(/^\[luziac\]\s*/i,'').replace(/\s*-\s*campanha de branding$/i,'').trim();
+function spRenderCamps(R){
+  const C=SP.campaigns||{}, names=Object.keys(SP.ads||{});
+  const rows=names.map(c=>({ c, m:spAds(R.a,R.b,[c]), info:C[c]||{} })).filter(r=>r.m.spend>0||r.info.status==='ACTIVE')
+    .sort((a,b)=>(b.info.status==='ACTIVE')-(a.info.status==='ACTIVE')||b.m.spend-a.m.spend);
+  $('#sp-camp-sub').textContent=perText(spPer==='d30'?'custom':spPer, R).replace(/^./,c=>c.toUpperCase())+' · Meta Ads · visitas ao perfil e ThruPlays são do Meta';
+  $('#sp-camp-list').innerHTML = rows.length ? rows.map(({c,m,info})=>{ const on=info.status==='ACTIVE';
+    return `<div class="sp-camp"><div><h3>${esc(spCampName(c))}</h3><div class="sub">${on?'<span class="on"></span>ativa':'<span class="r-tag" style="margin:0">encerrada</span>'}${info.objective?' · '+esc(OBJ[info.objective]||info.objective):''}${on&&info.budget?' · '+brl(info.budget)+'/dia':''}</div></div>
+      <div class="sp-stats">
+        <div><b>${brl(m.spend)}</b><span>investido</span></div>
+        <div><b>${spK(m.impr)}</b><span>impressões</span></div>
+        <div><b>${int(m.visits)}</b><span>visitas ao perfil</span></div>
+        <div><b>${m.visits?brl(m.spend/m.visits,2):'—'}</b><span>por visita</span></div>
+        <div><b>${int(m.thru)}</b><span>ThruPlays${m.thru?' · '+brl(m.spend/m.thru,2):''}</span></div>
+      </div></div>`; }).join('') : '<p class="empty">Nenhuma campanha de perfil com gasto no período.</p>';
+}
+function spCard(a,i,nums,typeVid,title,sub){
+  const icon=`<svg viewBox="0 0 24 24" aria-hidden="true">${typeVid?'<path d="M8 5.5v13l10.5-6.5z"/>':'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8"/>'}</svg>`;
+  const img=a.thumb?`<img src="${esc(a.thumb)}" alt="" loading="lazy" onerror="this.remove();this.parentNode&&this.parentNode.classList.remove('has-img')">`:'';
+  return `<article class="ad"><div class="ad-thumb ${typeVid?'vid':'img'} ${a.thumb?'has-img':''}" ${vpAttrs(a)}>${icon}${img}<span class="ad-rank">${i+1}º</span><span class="ad-type">${typeVid?'Vídeo':'Imagem'}</span></div>
+    <div class="ad-body">${sub?`<span class="ad-prod">${esc(sub)}</span>`:''}${title}<div class="ad-nums wrap3">${nums}</div>
+    ${a.link&&!a.isPost?`<a class="ad-link" href="${esc(a.link)}" target="_blank" rel="noopener">Ver anúncio <span aria-hidden="true">↗</span></a>`:''}${a.isPost&&a.ig?`<a class="ad-link" href="${esc(a.ig)}" target="_blank" rel="noopener">Ver no Instagram <span aria-hidden="true">↗</span></a>`:''}</div></article>`; }
+function spRenderAds(){
+  const key=spPer==='month'?'month':'last7', list=((SP.topAds||{})[key]||[]).slice(0,6);
+  $('#sp-ads-sub').textContent=(key==='month'?`${cap1(monthName(MON[0]))}, até ontem`:'Últimos 7 dias'+(spPer!=='cur'?' (ranking fixo do Meta)':''))+' · campanhas de perfil, por visitas ao perfil';
+  $('#sp-ads').innerHTML = list.length ? list.map((a,i)=>spCard(a,i,
+      `<span><b>${int(a.visits)}</b> visitas ao perfil</span><span><b>${a.visits?brl(a.spend/a.visits,2):'—'}</b> por visita</span>${a.thruplays?`<span><b>${int(a.thruplays)}</b> ThruPlays</span>`:''}`,
+      a.thruplays>0, `<h3>${esc(a.name.replace(/^\d+\s*-\s*(VID|IMG)\b[^-]*-\s*/i,''))}</h3>`, spCampName(a.campaign))).join('')
+    : '<p class="empty ads-empty">Sem anúncios de perfil com gasto neste período.</p>';
+}
+const PTYPE={ REELS:'Reels', VIDEO:'Vídeo', IMAGE:'Foto', CAROUSEL_ALBUM:'Carrossel' };
+function spRenderPosts(){
+  const by={ date:(a,b)=>(b.date||'').localeCompare(a.date||''), views:(a,b)=>b.views-a.views, inter:(a,b)=>b.interactions-a.interactions };
+  const list=(SP.posts||[]).slice().sort(by[spSort]).slice(0,6);
+  $('#sp-posts').innerHTML = list.length ? list.map((p,i)=>{ const a={ ...p, ig:p.link, link:null, name:p.caption||'Post', isPost:true };
+      return spCard(a,i,`<span><b>${spK(p.views)}</b> visualizações</span><span><b>${int(p.reach)}</b> alcance</span><span><b>${int(p.interactions)}</b> interações</span>${p.saves?`<span><b>${int(p.saves)}</b> salvos</span>`:''}${p.shares?`<span><b>${int(p.shares)}</b> compart.</span>`:''}${p.follows?`<span><b>${int(p.follows)}</b> seguiram</span>`:''}`,
+        p.type==='REELS'||p.type==='VIDEO', `<p class="ad-cap">${esc(p.caption||'(sem legenda)')}</p>`, (PTYPE[p.type]||p.type)+' · '+(p.date?longDay(p.date,{day:'numeric',month:'short'}):'')); }).join('')
+    : '<p class="empty ads-empty">Sem posts recentes.</p>';
+  $('#sp-posts-sub').textContent='Publicados nos últimos 60 dias · números orgânicos do post, segundo o Instagram';
+}
+function spGoal(){
+  const box=$('#sp-goal'); if (!SP_GOAL||!SP.followers){ box.hidden=true; return; } box.hidden=false;
+  const p=Math.min(1,SP.followers/SP_GOAL.target);
+  $('#sp-goal-l').textContent=`Meta: ${int(SP_GOAL.target)} seguidores`+(SP_GOAL.until?' até '+longDay(SP_GOAL.until,{day:'numeric',month:'short',year:'numeric'}):'');
+  $('#sp-goal-r').textContent=Math.round(p*100)+'% · faltam '+int(Math.max(0,SP_GOAL.target-SP.followers));
+  $('#sp-goal-fill').style.width=(p*100)+'%';
+}
+function spSaldo(){
+  const A=M.account||{}, box=$('#sp-saldo');
+  if (!A.spendCap){ $('#sp-saldo-valor').textContent='sem limite'; return; }
+  const all=Object.values(M.profiles||{}).reduce((s,p)=>{ for (const c in (p.ads||{})) for (const d in p.ads[c]) if (d>=L7[0]&&d<=L7[1]) s+=p.ads[c][d][0]; return s; },0);
+  const fundos=A.spendCap-A.amountSpent+(A.balance||0), saldo=A.spendCap-A.amountSpent, ritmo=all/7, dias=ritmo>0?saldo/ritmo:Infinity;
+  box.dataset.level=dias<7?'baixo':'ok';
+  $('#sp-saldo-valor').textContent=brl(fundos,2);
+  $('#sp-saldo-fill').style.width=(isFinite(dias)?Math.max(0,Math.min(dias/14,1))*100:100)+'%';
+  $('#sp-saldo-dias').textContent=isFinite(dias)?'≈ '+dec1(Math.max(dias,0))+' DIAS':''; $('#sp-saldo-ritmo').textContent=brl(ritmo)+'/DIA';
+}
+function spHistTxt(){ const h=SP.followersHistory||{}, ks=Object.keys(h).sort(); if (ks.length<2) return `hoje são ${int(SP.followers)}.`;
+  const a=ks[0], d=(h[ks[ks.length-1]]||0)-(h[a]||0); return `${d>=0?'+':'−'}${int(Math.abs(d))} desde ${fD(a)} (de ${int(h[a])} para ${int(h[ks[ks.length-1]])}).`; }
+function spSelect(key){
+  SP_KEY=key; SP=M.profiles[key]; SP_GOAL=SP_GOALS[key]||null;
+  $$('#prof-tabs .tab-btn').forEach(b=>{ const on=b.dataset.prof===key; b.classList.toggle('active',on); b.setAttribute('aria-selected',on); });
+  try{ history.replaceState(null,'','#'+key); }catch(e){}
+  spMin=Object.keys(SP.daily||{})[0]||add(T,-90);
+  $('#sp-tag').textContent=SP.label; document.title=SP.label+' · Crescimento no Instagram';
+  $('#sp-followers').textContent=int(SP.followers); $('#sp-user').textContent='@'+SP.username;
+  $('#sp-updated').textContent=UPD; $('#sp-media').textContent=SP.media?int(SP.media):'—';
+  const act=Object.entries(SP.campaigns||{}).filter(([,c])=>c.status==='ACTIVE');
+  $('#sp-camps').textContent=act.length+(act.length===1?' ativa':' ativas'); $('#sp-budget').textContent=brl(act.reduce((s,[,c])=>s+(c.budget||0),0));
+  const f=$('#sp-from'), t=$('#sp-to'); [f,t].forEach(i=>{ i.min=spMin; i.max=Y; });
+  if (spRange[0]<spMin){ spRange=[spMin<spRange[1]?spMin:spRange[1], spRange[1]]; f.value=spRange[0]; }
+  spGoal(); spSaldo(); spRender();
+}
+function spInit(){
+  const keys=Object.keys(M.profiles||{});
+  if (!keys.length){ $('#sp-title').textContent='dados do perfil indisponíveis'; return; }
+  $('#prof-tabs').innerHTML=keys.map(k=>`<button class="tab-btn" role="tab" aria-selected="false" data-prof="${k}">${esc(M.profiles[k].label)}</button>`).join('');
+  $$('#prof-tabs .tab-btn').forEach(b=>b.addEventListener('click',()=>spSelect(b.dataset.prof)));
+  spRange=[add(Y,-13),Y];
+  $$('#sp-periods .seg-btn').forEach(b=>b.addEventListener('click',()=>{ spPer=b.dataset.p; $$('#sp-periods .seg-btn').forEach(x=>x.classList.toggle('active',x===b)); $('#sp-custom').hidden=spPer!=='custom'; spRender(); }));
+  const f=$('#sp-from'), t=$('#sp-to'); f.value=spRange[0]; t.value=spRange[1];
+  const rd=()=>{ let a=f.value, b=t.value; if (!a||!b) return; a=a<spMin?spMin:a>Y?Y:a; b=b<spMin?spMin:b>Y?Y:b; if (a>b) [a,b]=[b,a]; f.value=a; t.value=b; spRange=[a,b]; spRender(); };
+  f.addEventListener('change',rd); t.addEventListener('change',rd);
+  $('#sp-cmp').addEventListener('change',e=>{ spCmp=e.target.checked; spRender(); });
+  $$('#sp-sort .seg-btn').forEach(b=>b.addEventListener('click',()=>{ spSort=b.dataset.s; $$('#sp-sort .seg-btn').forEach(x=>x.classList.toggle('active',x===b)); spRenderPosts(); }));
+  const h=(location.hash||'').slice(1);
+  spSelect(keys.includes(h)?h:keys[0]);
+}
+</script>
+
+<!-- ===== Player de vídeo dos anúncios (padrão LUZIAC) =====
+     Tocar no anúncio abre o vídeo do próprio post do Instagram dentro do painel; a prévia do Meta
+     fica como alternativa. Os links vêm do metrics.json (ig = post do Instagram, link = prévia do Meta). -->
+<style>
+.ad-thumb.vp-on{ cursor:pointer; }
+.ad-thumb.vp-on::after{ content:""; position:absolute; left:50%; top:50%; width:46px; height:46px; transform:translate(-50%,-50%); border-radius:50%;
+  background:rgba(13,13,14,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 55% 50%/20px no-repeat;
+  border:1px solid rgba(255,255,255,.25); transition:transform .2s ease; z-index:2; }
+.ad-thumb.vp-on:not(.vp-vid)::after{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E"); background-position:50% 50%; background-size:18px; opacity:0; }
+.ad-thumb.vp-on:not(.vp-vid):hover::after, .ad-thumb.vp-on:not(.vp-vid):focus-visible::after{ opacity:1; }
+.ad-thumb.vp-on:hover::after, .ad-thumb.vp-on:focus-visible::after{ transform:translate(-50%,-50%) scale(1.08); }
+.vp-modal{ position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.78); display:grid; place-items:center; padding:16px; }
+.vp-modal[hidden]{ display:none; }
+.vp-box{ background:#171718; color:#F5F5F7; border:1px solid rgba(255,255,255,.13); border-radius:14px;
+  width:min(420px,100%); max-height:calc(100vh - 32px); display:flex; flex-direction:column; overflow:hidden; font:inherit; }
+.vp-h{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border-bottom:1px solid rgba(255,255,255,.07); }
+.vp-h b{ font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.vp-x{ flex:none; border:0; background:#2A2A2C; color:inherit; width:32px; height:32px; border-radius:8px; cursor:pointer; font-size:18px; line-height:1; }
+.vp-frame{ flex:1; min-height:0; overflow:auto; background:#fff; }
+.vp-frame iframe{ width:100%; height:640px; border:0; display:block; }
+.vp-frame img{ width:100%; display:block; }
+.vp-f{ display:flex; gap:8px; padding:12px 14px; border-top:1px solid rgba(255,255,255,.07); flex-wrap:wrap; }
+.vp-btn{ display:inline-flex; align-items:center; border:1px solid rgba(255,255,255,.13); background:transparent; color:inherit; border-radius:8px; padding:7px 12px; font-size:13px; text-decoration:none; }
+.vp-btn.primary{ background:var(--pink,var(--accent,#FB2576)); border-color:var(--pink,var(--accent,#FB2576)); color:#fff; font-weight:600; }
+</style>
+<div class="vp-modal" id="vp-modal" hidden role="dialog" aria-modal="true" aria-labelledby="vp-title">
+  <div class="vp-box">
+    <div class="vp-h"><b id="vp-title"></b><button type="button" class="vp-x" id="vp-close" aria-label="Fechar">×</button></div>
+    <div class="vp-frame" id="vp-frame"></div>
+    <div class="vp-f"><a class="vp-btn primary" id="vp-meta" target="_blank" rel="noopener">Abrir prévia do anúncio</a><a class="vp-btn" id="vp-ig" target="_blank" rel="noopener">Ver no Instagram</a></div>
+  </div>
+</div>
+<script>
+(function(){
+  const q=s=>document.getElementById(s), e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  window.vpAttrs = a => (a&&(a.ig||a.link)) ? `data-vp-ig="${e(a.ig||'')}" data-vp-link="${e(a.link||'')}" data-vp-title="${e(a.name||'Anúncio')}" data-vp-thumb="${e(a.thumb||'')}" role="button" tabindex="0" aria-label="Assistir ao anúncio ${e(a.name||'')}"` : '';
+  const embed=u=>{ const m=(u||'').match(/instagram\.com\/(?:p|reel|tv)\/([^/?#]+)/); return m?`https://www.instagram.com/p/${m[1]}/embed/`:null; };
+  let last=null;
+  function open(t){
+    last=t; const ig=t.dataset.vpIg, link=t.dataset.vpLink, src=embed(ig);
+    q('vp-title').textContent=t.dataset.vpTitle||'Anúncio';
+    q('vp-frame').innerHTML=src?`<iframe src="${e(src)}" title="Vídeo do anúncio" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+      :(t.dataset.vpThumb?`<img src="${e(t.dataset.vpThumb)}" alt="">`:'');
+    const m=q('vp-meta'), i=q('vp-ig'); m.hidden=!link; if(link) m.href=link; i.hidden=!ig; if(ig) i.href=ig;
+    q('vp-modal').hidden=false; q('vp-close').focus();
+  }
+  function close(){ q('vp-modal').hidden=true; q('vp-frame').innerHTML=''; if(last) last.focus(); }
+  const mark=()=>document.querySelectorAll('.ad-thumb[data-vp-link],.ad-thumb[data-vp-ig]').forEach(t=>{ if(t.dataset.vpIg||t.dataset.vpLink){ t.classList.add('vp-on'); const ty=t.querySelector('.ad-type'); t.classList.toggle('vp-vid', !ty || /v[ií]deo/i.test(ty.textContent)); } });
+  new MutationObserver(mark).observe(document.body,{childList:true,subtree:true}); mark();
+  document.addEventListener('click',ev=>{ const t=ev.target.closest('.ad-thumb.vp-on'); if(t){ ev.preventDefault(); open(t); return; }
+    if(ev.target.id==='vp-modal'||ev.target.closest('#vp-close')) close(); });
+  document.addEventListener('keydown',ev=>{ const t=ev.target.closest&&ev.target.closest('.ad-thumb.vp-on');
+    if(t&&(ev.key==='Enter'||ev.key===' ')){ ev.preventDefault(); open(t); }
+    else if(ev.key==='Escape'&&!q('vp-modal').hidden) close(); });
+})();
+</script>
+</body>
+</html>
