@@ -697,7 +697,9 @@ function spRender(){
   const ad=spAds(R.a,R.b), oad=spCmp&&R.pa?spAds(R.pa,R.pb):null;
   const when = spPer==='cur'?'nos últimos 7 dias':spPer==='month'?`em ${monthName(MON[0])}`:spPer==='d30'?'nos últimos 30 dias':(R.a===R.b?`em ${fD(R.a)}`:`de ${fRange(R.a,R.b)}`);
   $('#sp-title').textContent = m.nf!=null ? `+${int(m.nf)} novos ${when}` : `novos seguidores ${when}: sem dado do Instagram`;
-  const few=(SP.followers||0)<100; $('#sp-hint').hidden=!(few&&m.nf==null);
+  const few=(SP.followers||0)<100, noNf=few&&m.nf==null; $('#sp-hint').hidden=!noNf;
+  if (noNf) $('#sp-title').textContent='contagem diária a partir de 100 seguidores';
+  $('#sp-fchart').closest('.card').hidden=noNf && !Object.values(SP.daily||{}).some(v=>v&&v[2]!=null);
   $('#sp-hint').textContent=few?`O Instagram só informa novos seguidores dia a dia quando o perfil passa de 100 seguidores. Até lá, acompanhe pelo total no topo: ${spHistTxt()}`:'';
   $('#sp-period').textContent = fRange(R.a,R.b)+(spPer==='custom'?'':', sem contar hoje')+(o&&R.pa?' · vs. '+fRange(R.pa,R.pb):'');
   $('#sp-new-d').innerHTML = o&&o.nf!=null ? `<span class="prev">${int(o.nf)} novos no período anterior</span>`+(o.nf?chg(m.nf/o.nf-1,true):'') : '';
